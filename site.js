@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s),by=id=>MEN.find(m=>m.id===id),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,NS="http://www.w3.org/2000/svg";
 const vars=m=>`--d:${m.c[0]};--m:${m.c[1]};--h:${m.c[2]}`,has=m=>PICS.men.includes(m.id);
 let uid=0;const art=m=>{const n="u"+ ++uid;return bug(m).replaceAll("b"+m.id,n)};
-const egg=(m,big)=>`<span class="egg${big&&has(m)?" pic":""}">${has(m)?`<img src="img/men/${m.id}.jpg" alt="${big?m.name:""}" loading="lazy">`:art(m)}</span>`;
+const egg=(m,big)=>`<span class="egg${big&&has(m)?" pic":""}">${has(m)?`<img src="img/men/${m.id}${big?"":"-face"}.jpg" alt="${big?m.name:""}" loading="lazy">`:art(m)}</span>`;
 const pick=a=>a[Math.random()*a.length|0];
 
 // the men, one region at a time
@@ -60,7 +60,7 @@ const seen=new Set,key=(a,b)=>[a,b].sort().join();for(const m of MEN)for(const k
 const nick={hive:"The Hive",wolves:"Wolf Spiders",locusts:"Locusts",mordecai:"Mordecai",anatole:"Anatole",vesper:"Vesper",dash:"Dash",teo:"Teo",cato:"Cato",amaury:"Amaury",olivier:"Olivier",thaddeus:"Thaddeus",tristan:"Tristan",emeric:"Emeric"};
 const go=m=>{S.querySelectorAll(".tie").forEach(l=>l.classList.toggle("on",l.dataset.k.split(",").includes(m.id)));S.querySelectorAll(".node").forEach(g=>{g.classList.toggle("on",g.dataset.id===m.id);g.classList.toggle("dim",g.dataset.id!==m.id&&!seen.has(key(m.id,g.dataset.id)))});$(".webtext").innerHTML=`<h3>${m.name}</h3>${ties(m)}${also(m)}`};
 MEN.forEach(m=>{const g=mk("g",{class:"node",transform:`translate(${pos[m.id].slice(0,2)})`,"aria-label":m.name},S);g.dataset.id=m.id;const k=m.id==="ithrel"?1.35:1;
- g.innerHTML=`<g transform="scale(${k})"><ellipse rx="33" ry="38" fill="${m.c[0]}" stroke="${m.c[1]}"/>${has(m)?`<image href="img/men/${m.id}.jpg" x="-33" y="-38" width="66" height="99" preserveAspectRatio="xMidYMin slice" style="clip-path:ellipse(32px 37px at 33px 38px)"/>`:art(m).replace("<svg ",'<svg x="-27" y="-31" width="54" height="60" ')}</g><text y="${k>1?74:60}">${nick[m.id]||m.name}</text>`;press(g,()=>go(m))});go(by("ithrel"))}
+ g.innerHTML=`<g transform="scale(${k})"><ellipse rx="33" ry="38" fill="${m.c[0]}" stroke="${m.c[1]}"/>${has(m)?`<image href="img/men/${m.id}-face.jpg" x="-33" y="-38" width="66" height="83" preserveAspectRatio="xMidYMin slice" style="clip-path:ellipse(32px 37px at 33px 38px)"/>`:art(m).replace("<svg ",'<svg x="-27" y="-31" width="54" height="60" ')}</g><text y="${k>1?74:60}">${nick[m.id]||m.name}</text>`;press(g,()=>go(m))});go(by("ithrel"))}
 
 // secrets, wrapped in silk
 SECRETS.forEach((s,i)=>{const b=document.createElement("button");b.className="secret";b.setAttribute("aria-expanded","false");let w="";for(let k=0;k<15;k++){const y=10+k*5.6,r=Math.sin((k+1)/16*3.14)*33;w+=`M${45-r} ${y+(k%3)*3}Q45 ${y+(k%2?12:-7)} ${45+r} ${y+((k+1)%3)*3}`}
