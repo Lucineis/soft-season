@@ -1,0 +1,12 @@
+// Paste each bot's link between the quotes. Leave it empty and the button stays hidden.
+window.BOT_LINKS={
+ ithrel:"",florizel:"",vesper:"",teo:"",dash:"",
+ lazlo:"",mordecai:"",anatole:"",ivo:"",raoul:"",tristan:"",
+ ferrox:"",ozias:"",angus:"",wolves:"",hector:"",bryn:"",
+ hive:"",olivier:"",amaury:"",thaddeus:"",
+ jericho:"",nakhti:"",pico:"",cato:"",locusts:"",
+ lorenzo:"",emeric:"",aurelian:""
+};
+// Pictures. Put a man's picture in img/men/ and a place's in img/places/, both named with his id
+// (ithrel.jpg), then add that id to the list here. Until then he gets a jeweled bug.
+window.PICS={men:[],places:[]};
