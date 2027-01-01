@@ -9,4 +9,4 @@ window.BOT_LINKS={
 };
 // Pictures. Put a man's picture in img/men/ and a place's in img/places/, both named with his id
 // (ithrel.jpg), then add that id to the list here. If you swap a picture, make v one bigger. Until then he gets a jeweled bug.
-window.PICS={v:32,men:["ithrel","florizel","ferrox","vesper","hive","ozias","lazlo","ivo","raoul","angus","jericho","olivier","amaury","hector","wolves","anatole","tristan","nakhti","thaddeus","dash","pico","cato","aurelian","locusts","lorenzo","bryn","emeric","teo","mordecai"],places:["ithrel","florizel","vesper","teo"]};
+window.PICS={v:33,men:["ithrel","florizel","ferrox","vesper","hive","ozias","lazlo","ivo","raoul","angus","jericho","olivier","amaury","hector","wolves","anatole","tristan","nakhti","thaddeus","dash","pico","cato","aurelian","locusts","lorenzo","bryn","emeric","teo","mordecai"],places:["ithrel","florizel","vesper","teo","dash","lazlo","mordecai","anatole"]};
