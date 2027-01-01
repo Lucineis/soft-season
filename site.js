@@ -17,7 +17,7 @@ const ties=m=>`<ul class="ties">${Object.entries(m.ties).map(([k,v])=>`<li><butt
 const also=m=>{const b=MEN.filter(o=>o.ties[m.id]&&!m.ties[o.id]);return b.length?`<p class="also">Also mixed up with ${b.map(o=>`<button data-man="${o.id}">${o.name}</button>`).join(", ")}.</p>`:""};
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
  const i=MEN.indexOf(m),nx=MEN[(i+1)%MEN.length],pv=MEN[(i+MEN.length-1)%MEN.length],link=BOT_LINKS[m.id];dlg.style.cssText=vars(m);
- dlg.innerHTML=`<div class="bar"><div><button data-man="${pv.id}" aria-label="Before him: ${pv.name}">←</button><button data-man="${nx.id}" aria-label="Next: ${nx.name}">→</button></div><button class="close">Close</button></div><img class="ban" src="img/banners/${m.id}.${calm?"jpg":"webp"}?v=1" alt="" width="1200" height="400"><div class="prof">${egg(m,1)}<div>
+ dlg.innerHTML=`<div class="bar"><div><button data-man="${pv.id}" aria-label="Before him: ${pv.name}">←</button><button data-man="${nx.id}" aria-label="Next: ${nx.name}">→</button></div><button class="close">Close</button></div><img class="ban" src="img/banners/${m.id}.${calm?"jpg":"webp"}?v=2" alt="" width="1200" height="400"><div class="prof">${egg(m,1)}<div>
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="who">${m.title}${m.age?", "+m.age:""}. ${IS[m.is]}.</p><blockquote>“${m.quote}”${m.sub?`<small>${m.sub}</small>`:""}</blockquote>
  <p class="hook">${m.hook}</p><p>${m.about}</p>${m.first?`<p class="warn">${m.first}</p>`:""}${link?`<a class="btn" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
  <h3>${m.place[0]}</h3><p>${m.place[1]}</p>
