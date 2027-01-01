@@ -7,7 +7,7 @@ const pick=a=>a[Math.random()*a.length|0];
 // the men, one region at a time
 const LAND={canopy:["#180d2e","#2c1a5a","#1f1440"],cities:["#1f1440","#27142f","#1b0e22"],country:["#1b0e22","#2a3220","#1a2018"],south:["#1a2018","#4a2450","#33163c"],roads:["#33163c","#5a2024","#2c0f1c"],water:["#2c0f1c","#0d2338","#0a1024"]};
 for(const z in ZONES){const s=document.createElement("section"),L=MEN.filter(m=>m.zone===z);s.className="zone";s.id=z;
- s.style.cssText=`--bg:url(img/zone-${z}.jpg);--a:${LAND[z][0]};--b:${LAND[z][1]};--c:${LAND[z][2]};--n:${L.length>4&&L.length!==5?3:L.length}`;
+ s.style.cssText=`--px:${({canopy:14,cities:20,country:90,south:13,roads:90,water:5})[z]}%;--bg:url(img/zone-${z}.jpg?v=2);--a:${LAND[z][0]};--b:${LAND[z][1]};--c:${LAND[z][2]};--n:${L.length>4&&L.length!==5?3:L.length}`;
  s.innerHTML=`<div class="wrap"><h2>${ZONES[z][0]}</h2><p class="lede">${ZONES[z][1]}</p><div class="men">${L.map(m=>`<a class="man" style="${vars(m)}" href="#${m.id}">${egg(m)}<b>${m.name}</b><i>${m.title}</i><span class="say">“${m.quote}”</span></a>`).join("")}</div></div>`;$("#men").append(s)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(b)location.hash=b.dataset.man});
 
